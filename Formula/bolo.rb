@@ -34,8 +34,9 @@ class Bolo < Formula
   def install
     venv = virtualenv_create(libexec, "python3.13")
     python = venv.root/"bin/python"
+    pip_version = resource("pip").version
     resource("pip").stage do
-      wheel = Pathname.pwd/"pip-#{resource("pip").version}-py3-none-any.whl"
+      wheel = Pathname.pwd/"pip-#{pip_version}-py3-none-any.whl"
       system python, wheel/"pip", "install", "--no-cache-dir", "--no-deps", "--ignore-installed", wheel
     end
 
@@ -98,7 +99,11 @@ class Bolo < Formula
     # On Apple silicon also the engines that run on its GPU (MLX models, whisper.cpp with Metal), which bolo
     # places there by default. Their own dependencies are not in the pins above: bump.py resolves on Linux,
     # where these extras install nothing; the macOS tests install and run them.
-    extras = (OS.mac? && Hardware::CPU.arm?) ? "all,mlx,whispercpp" : "all"
+    extras = if OS.mac? && Hardware::CPU.arm?
+      "all,mlx,whispercpp"
+    else
+      "all"
+    end
     system python, "-m", "pip", "install", "--no-cache-dir", "--disable-pip-version-check",
            "--ignore-installed", "--only-binary=:all:", "--constraint", buildpath/"constraints.txt",
            "bolo-speech[#{extras}] @ file://#{buildpath}/bolo_speech-#{version}-py3-none-any.whl"
