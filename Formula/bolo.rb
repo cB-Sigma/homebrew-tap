@@ -3,8 +3,8 @@ class Bolo < Formula
 
   desc "Self-hosted speech server: speech-to-text, text-to-speech and voice agents"
   homepage "https://github.com/cB-Sigma/bolo-speech"
-  url "https://files.pythonhosted.org/packages/f9/56/f284721b83bc86643b542cd8798fafe4e5b34361a9d9e45947888b1a0afa/bolo_speech-1.1.1-py3-none-any.whl", using: :nounzip
-  sha256 "d9fe599a3d130e4f9538fd448ea0735754f457663b123a03e99c0b5d6b7949f6"
+  url "https://files.pythonhosted.org/packages/23/76/c56f139adbb5702ede0c15de11a6beda64209a34fb9adbacdb53b3c2be2a/bolo_speech-1.1.3-py3-none-any.whl", using: :nounzip
+  sha256 "433e301e3c4ffddd90ffcbdab0bc3d325666100aea18d45b72bd70d48f7da7c5"
   license "Apache-2.0"
 
   livecheck do
@@ -51,27 +51,27 @@ class Bolo < Formula
       certifi==2026.11.20
       cffi==2.1.1
       click==8.5.1
-      ctranslate2==4.9.1
-      fastapi==0.165.0
+      ctranslate2==4.9.2
+      fastapi==0.166.0
       faster-whisper==1.2.1
-      filelock==4.3.2
+      filelock==4.4.2
       flatbuffers==25.12.19
       fsspec==2026.9.0
       h11==0.16.0
-      hf-xet==1.8.0
-      httpcore2==2.16.2
+      hf-xet==1.8.2
+      httpcore2==2.18.1
       httpcore==1.0.9
       httptools==0.9.0
-      httpx2==2.16.2
+      httpx2==2.18.1
       httpx==0.29.0
-      huggingface_hub==2.5.0
-      idna==3.20
+      huggingface_hub==2.7.0
+      idna==3.21
       numpy==2.5.5
       onnxruntime==1.32.0; sys_platform != "darwin" or platform_machine == "arm64"
       onnxruntime==1.23.2; sys_platform == "darwin" and platform_machine == "x86_64"
-      opentelemetry-api==1.45.2
+      opentelemetry-api==1.46.1
       packaging==26.4
-      protobuf==7.36.2
+      protobuf==7.37.0
       psutil==7.2.2
       pycparser==3.12
       pydantic==2.14.4
@@ -79,8 +79,8 @@ class Bolo < Formula
       python-dotenv==1.2.4
       python-multipart==0.0.34
       PyYAML==6.0.4
-      sherpa-onnx-core==2.0.3
-      sherpa_onnx==2.0.3
+      sherpa-onnx-core==2.0.4
+      sherpa_onnx==2.0.4
       soundfile==0.14.0
       soxr==1.2.0
       starlette==1.10.0
@@ -89,12 +89,12 @@ class Bolo < Formula
       truststore==0.10.5
       typing-inspection==0.4.5
       typing_extensions==4.16.0
-      uccharan==1.2.1
-      uvicorn==0.55.0
-      uvloop==0.23.0
+      uccharan==1.2.2
+      uvicorn==0.56.0
+      uvloop==0.24.0
       watchfiles==1.3.0
       websockets==17.4
-      wyoming==1.11.0
+      wyoming==1.12.0
     EOS
     # On Apple silicon also the engines that run on its GPU (MLX models, whisper.cpp with Metal), which bolo
     # places there by default. Their own dependencies are not in the pins above: bump.py resolves on Linux,
