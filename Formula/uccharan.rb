@@ -1,8 +1,8 @@
 class Uccharan < Formula
   desc "Phonemiser, text normaliser and transliterator for speech engines"
   homepage "https://cb-sigma.github.io/uccharan/"
-  url "https://github.com/cB-Sigma/uccharan/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "1c20e448882599e72362de1385889dd47b2b61b4ef1f014c198231840a244987"
+  url "https://github.com/cB-Sigma/uccharan/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "4c4d4eeeae77e8edf208a1e986286f2fc2cbeb4c3540d977828f6409a6fe047e"
   license "Apache-2.0"
   head "https://github.com/cB-Sigma/uccharan.git", branch: "main"
 
