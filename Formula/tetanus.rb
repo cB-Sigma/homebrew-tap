@@ -49,7 +49,10 @@ class Tetanus < Formula
     bin.mkpath
     resource("blood").stage do
       blood = Pathname.pwd/"blood"
-      cd(buildpath) { system blood, "build", "--release", "-o", bin/"tetanus" }
+      # Blood refuses to keep its cache inside the project, which is where Homebrew's HOME is.
+      with_env(HOME: Pathname.pwd) do
+        cd(buildpath) { system blood, "build", "--release", "-o", bin/"tetanus" }
+      end
     end
   end
 
