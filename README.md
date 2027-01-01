@@ -1,18 +1,19 @@
 # cB-Sigma Homebrew tap
 
-Homebrew formulae for [uccharan](https://github.com/cB-Sigma/uccharan) and
-[bolo](https://github.com/cB-Sigma/bolo-speech).
+Homebrew formulae for [uccharan](https://github.com/cB-Sigma/uccharan),
+[bolo](https://github.com/cB-Sigma/bolo-speech) and [tetanus](https://github.com/cB-Sigma/tetanus).
 
 ```sh
 brew install cb-sigma/tap/uccharan
 brew install cb-sigma/tap/bolo
+brew install cb-sigma/tap/tetanus
 ```
 
 or tap once and use the short names:
 
 ```sh
 brew tap cb-sigma/tap
-brew install uccharan bolo
+brew install uccharan bolo tetanus
 ```
 
 ## uccharan
@@ -65,26 +66,33 @@ $(brew --prefix bolo)/libexec/bin/pip install "bolo-torch[parler,sepformer]"
 Extras added this way are not kept across `brew upgrade bolo`: add them again after an upgrade.
 `brew info bolo` shows these notes again.
 
+## tetanus
+
+Lets [Blood](https://blood-lang.org) programs use Rust crates. After installing it, run `tetanus on` once and put the
+line it prints into your shell's startup file; then `blood run` installs the crates your code uses.
+
+It works with the Blood and Rust you have. If you have none: `brew install anomalyco/tap/blood rust`.
+
 ## Upgrading
 
 ```sh
 brew update
-brew upgrade uccharan bolo
+brew upgrade uccharan bolo tetanus
 ```
 
-New releases of both projects reach this tap on their own: a workflow here checks for them twice
+New releases of all three projects reach this tap on their own: a workflow here checks for them twice
 a day, tests the updated formulae on macOS and Linux and publishes them, so a new version appears
 within about 12 hours of its release. If a new version fails its tests here, the tap stays at the
 previous one until the problem is fixed.
 
 ## Platforms
 
-| | uccharan | bolo |
-| --- | --- | --- |
-| macOS, Apple Silicon | yes | macOS 14 (Sonoma) or later |
-| macOS, Intel | yes, slowly (see below); not tested here | macOS 14 or later, with onnxruntime 1.23 (its last release for Intel Macs) |
-| Linux x86_64 | yes | yes |
-| Linux arm64 | yes | yes |
+| | uccharan | bolo | tetanus |
+| --- | --- | --- | --- |
+| macOS, Apple Silicon | yes | macOS 14 (Sonoma) or later | yes |
+| macOS, Intel | yes, slowly (see below); not tested here | macOS 14 or later, with onnxruntime 1.23 (its last release for Intel Macs) | no: Blood has no compiler for it |
+| Linux x86_64 | yes | yes | yes |
+| Linux arm64 | yes | yes | yes |
 
 - bolo needs macOS 14 or later because onnxruntime and PyAV publish their Apple Silicon wheels for
   macOS 14 and later only. On Linux, bolo's wheels are manylinux builds, which use the system's
@@ -95,7 +103,7 @@ previous one until the problem is fixed.
   minutes. The same applies to macOS releases older than Homebrew supports.
 - The tests here run on macOS 15 (Apple Silicon and, for bolo, Intel) and on Ubuntu (x86_64 and
   arm64).
-- No bottles are published: uccharan is built from source (a few minutes with Rust installed), and
+- No bottles are published: uccharan and tetanus are built from source (a few minutes with Rust installed), and
   bolo installs prebuilt wheels.
 
 ## Problems
@@ -103,5 +111,6 @@ previous one until the problem is fixed.
 Problems with a formula or with installing through Homebrew:
 [issues of this tap](https://github.com/cB-Sigma/homebrew-tap/issues). Problems with the programs
 themselves: [uccharan issues](https://github.com/cB-Sigma/uccharan/issues),
-[bolo issues](https://github.com/cB-Sigma/bolo-speech/issues). Please include the output of
+[bolo issues](https://github.com/cB-Sigma/bolo-speech/issues),
+[tetanus issues](https://github.com/cB-Sigma/tetanus/issues). Please include the output of
 `brew config` and `brew doctor`.

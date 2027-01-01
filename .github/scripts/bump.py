@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Bring the formulae up to the latest releases.
 
-    python3 .github/scripts/bump.py [uccharan] [bolo] [--force]
+    python3 .github/scripts/bump.py [uccharan] [bolo] [tetanus] [--force]
 
 uccharan: the latest GitHub release of cB-Sigma/uccharan; the url and sha256 of
 its source tarball are written into Formula/uccharan.rb.
+
+tetanus: the latest GitHub release of cB-Sigma/tetanus, the same way, and the Blood
+compiler that builds it: the version that release was tested with.
 
 bolo: the latest version of bolo-speech on PyPI; the url and sha256 of its
 wheel are written into Formula/bolo.rb, and the pinned requirements are
@@ -55,26 +58,48 @@ def replace_one(text: str, pattern: str, repl: str) -> str:
     return new
 
 
-def bump_uccharan() -> str | None:
-    path = FORMULA / "uccharan.rb"
+def bump_release(name: str) -> str | None:
+    """A formula built from the source tarball of the latest GitHub release of cB-Sigma/<name>."""
+    path = FORMULA / f"{name}.rb"
     text = path.read_text()
     current = re.search(r'archive/refs/tags/v([^"/]+)\.tar\.gz"', text).group(1)
     headers = {"Accept": "application/vnd.github+json"}
     if os.environ.get("GITHUB_TOKEN"):
         headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
-    release = get_json("https://api.github.com/repos/cB-Sigma/uccharan/releases/latest", headers)
+    release = get_json(f"https://api.github.com/repos/cB-Sigma/{name}/releases/latest", headers)
     tag = release["tag_name"]
     latest = tag.removeprefix("v")
     if vtuple(latest) <= vtuple(current):
-        print(f"uccharan {current} is current")
+        print(f"{name} {current} is current")
         return None
-    url = f"https://github.com/cB-Sigma/uccharan/archive/refs/tags/{tag}.tar.gz"
+    url = f"https://github.com/cB-Sigma/{name}/archive/refs/tags/{tag}.tar.gz"
     sha = hashlib.sha256(get(url)).hexdigest()
     text = replace_one(text, r'^  url "[^"]+"$', f'  url "{url}"')
     text = replace_one(text, r'^  sha256 "[0-9a-f]+"$', f'  sha256 "{sha}"')
+    if name == "tetanus":
+        text = tested_blood(text, tag)
     path.write_text(text)
-    print(f"uccharan {current} -> {latest}")
-    return f"uccharan {latest}"
+    print(f"{name} {current} -> {latest}")
+    return f"{name} {latest}"
+
+
+def tested_blood(text: str, tag: str) -> str:
+    """Points the `blood` resource at the compiler version that CI used for this tetanus release."""
+    action = get(f"https://raw.githubusercontent.com/cB-Sigma/tetanus/{tag}/.github/actions/blood/action.yml").decode()
+    found = re.search(r"^ +default: (\d+\.\d+\.\d+)$", action, flags=re.M)
+    if not found:
+        sys.exit("no Blood version in tetanus's .github/actions/blood/action.yml")
+    version = found.group(1)
+    base = f"https://github.com/anomalyco/blood/releases/download/v{version}"
+    sums = {name: sha for sha, name in (line.split() for line in get(f"{base}/SHA256SUMS.txt").decode().splitlines() if line)}
+    for target in ("macos-arm64", "linux-arm64", "linux-x86_64"):
+        archive = f"blood-{version}-{target}.tar.gz"
+        text = replace_one(
+            text,
+            rf'^( +)url "[^"]+-{target}\.tar\.gz"\n +sha256 "[0-9a-f]+"$',
+            rf'\g<1>url "{base}/{archive}"\n\g<1>sha256 "{sums[archive]}"',
+        )
+    return text
 
 
 def intel_mac_onnxruntime(resolved: str) -> str | None:
@@ -151,10 +176,10 @@ def bump_bolo(force: bool) -> str | None:
 def main() -> None:
     args = sys.argv[1:]
     force = "--force" in args
-    names = [a for a in args if not a.startswith("--")] or ["uccharan", "bolo"]
+    names = [a for a in args if not a.startswith("--")] or ["uccharan", "bolo", "tetanus"]
     changed, summary = [], []
     for name in names:
-        result = bump_uccharan() if name == "uccharan" else bump_bolo(force) if name == "bolo" else sys.exit(f"unknown formula {name}")
+        result = bump_release(name) if name in {"uccharan", "tetanus"} else bump_bolo(force) if name == "bolo" else sys.exit(f"unknown formula {name}")
         if result:
             changed.append(name)
             summary.append(result)
