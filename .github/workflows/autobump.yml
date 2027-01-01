@@ -1,6 +1,6 @@
 name: Auto-bump
 
-# Twice a day: checks the latest GitHub release of uccharan and the latest
+# Twice a day: checks the latest GitHub releases of uccharan and tetanus and the latest
 # version of bolo-speech on PyPI. When one is newer than its formula, the
 # formula is updated (url, sha256 and, for bolo, the pinned requirements),
 # installed and tested on macOS and Linux by tests.yml, and pushed to main.
@@ -42,7 +42,7 @@ jobs:
           PYTHON: python
           FORCE: ${{ inputs.force && '--force' || '' }}
         run: |
-          python .github/scripts/bump.py uccharan bolo $FORCE
+          python .github/scripts/bump.py uccharan bolo tetanus $FORCE
           git diff
       - uses: actions/upload-artifact@v7
         if: steps.bump.outputs.changed != '[]'
