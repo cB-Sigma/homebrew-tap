@@ -43,8 +43,8 @@ class Tetanus < Formula
   end
 
   def install
-    system "cargo", "build", "--release", "--locked", "--manifest-path", "rust/Cargo.toml",
-           "--package", "tetanus-bridge"
+    system "cargo", "build", "--lib", "--release", "--locked", "--package", "tetanus-bridge",
+           "--manifest-path", "rust/Cargo.toml"
     (buildpath/"rust/gen/blood/vendor/lib").install "rust/target/release/libtetanus_bridge.a"
     bin.mkpath
     resource("blood").stage do
